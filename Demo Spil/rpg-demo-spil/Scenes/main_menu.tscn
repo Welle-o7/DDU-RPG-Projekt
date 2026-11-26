@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://de3s48qowmmwc"]
+
+[ext_resource type="Script" uid="uid://cjj85xlkhgr7t" path="res://Scripts/MainMenu.cs" id="1_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://d0oitygsykctj" path="res://Assets/UI assets/Design_uden_navn.png" id="2_1ehe0"]
+[ext_resource type="FontFile" uid="uid://c20giwibqvc7d" path="res://Misc/Pixelta.ttf" id="2_48xlc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0wgrw"]
+texture = ExtResource("2_1ehe0")
+
+[node name="MainMenu" type="Control" unique_id=159411961]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1ehe0")
+
+[node name="Panel" type="Panel" parent="." unique_id=1930034850]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_0wgrw")
+
+[node name="Label" type="Label" parent="Panel" unique_id=1106373049]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -651.0
+offset_top = -358.00003
+offset_right = 91.0
+offset_bottom = -268.00003
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.7449902, 1.7449902)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 9
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/shadow_outline_size = 6
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 84
+text = "Turn Based Combat DEMO"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=569195628]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -161.0
+offset_top = 129.0
+offset_right = 63.0
+offset_bottom = 257.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5266454, 1.5429068)
+theme_override_constants/separation = 10
+
+[node name="ButtonStart" type="Button" parent="VBoxContainer" unique_id=1065949154]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 47
+text = "Start
+"
+
+[node name="ButtonExit" type="Button" parent="VBoxContainer" unique_id=2144291022]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 47
+text = "Exit"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=407727628]
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=2125481878]
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=171103553]
+
+[connection signal="pressed" from="VBoxContainer/ButtonStart" to="." method="OnStartPressed"]
+[connection signal="pressed" from="VBoxContainer/ButtonExit" to="." method="OnExitPressed"]

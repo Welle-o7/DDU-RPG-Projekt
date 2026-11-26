@@ -3,8 +3,8 @@
   "WorkspaceRootPath": "C:\\Users\\emilc\\Desktop\\Skole\\DDU\\Repos\\DDU RPG Projekt\\Demo Spil\\rpg-demo-spil\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F1BB6FD4-E927-44F2-8AA9-0559301049C6}|RPG Demo spil.csproj|c:\\users\\emilc\\desktop\\skole\\ddu\\repos\\ddu rpg projekt\\demo spil\\rpg-demo-spil\\scenes\\combat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F1BB6FD4-E927-44F2-8AA9-0559301049C6}|RPG Demo spil.csproj|solutionrelative:scenes\\combat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F1BB6FD4-E927-44F2-8AA9-0559301049C6}|RPG Demo spil.csproj|c:\\users\\emilc\\desktop\\skole\\ddu\\repos\\ddu rpg projekt\\demo spil\\rpg-demo-spil\\scripts\\combat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F1BB6FD4-E927-44F2-8AA9-0559301049C6}|RPG Demo spil.csproj|solutionrelative:scripts\\combat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -28,13 +28,13 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Combat.cs",
-              "DocumentMoniker": "C:\\Users\\emilc\\Desktop\\Skole\\DDU\\Repos\\DDU RPG Projekt\\Demo Spil\\rpg-demo-spil\\Scenes\\Combat.cs",
-              "RelativeDocumentMoniker": "Scenes\\Combat.cs",
-              "ToolTip": "C:\\Users\\emilc\\Desktop\\Skole\\DDU\\Repos\\DDU RPG Projekt\\Demo Spil\\rpg-demo-spil\\Scenes\\Combat.cs",
-              "RelativeToolTip": "Scenes\\Combat.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\emilc\\Desktop\\Skole\\DDU\\Repos\\DDU RPG Projekt\\Demo Spil\\rpg-demo-spil\\Scripts\\Combat.cs",
+              "RelativeDocumentMoniker": "Scripts\\Combat.cs",
+              "ToolTip": "C:\\Users\\emilc\\Desktop\\Skole\\DDU\\Repos\\DDU RPG Projekt\\Demo Spil\\rpg-demo-spil\\Scripts\\Combat.cs",
+              "RelativeToolTip": "Scripts\\Combat.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAQwBQAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-17T10:20:42.005Z",
+              "WhenOpened": "2026-11-24T09:52:38.114Z",
               "EditorCaption": ""
             }
           ]

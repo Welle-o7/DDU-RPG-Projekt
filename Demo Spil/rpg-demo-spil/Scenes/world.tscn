@@ -1,171 +1,196 @@
 [gd_scene format=3 uid="uid://dhs2nf1fjl512"]
 
-[ext_resource type="Texture2D" uid="uid://d2nyj002fvvru" path="res://icon.svg" id="1_a02cp"]
-[ext_resource type="Texture2D" uid="uid://v3j8e8rsmpfj" path="res://Misc/pokemon battle background.jpg" id="3_5a7ea"]
-[ext_resource type="Texture2D" uid="uid://bgby2q5vy0ocb" path="res://Assets/UI assets/Temp Attack Btn.png" id="3_8j60k"]
-[ext_resource type="Texture2D" uid="uid://dv0h68c5jwl4g" path="res://Assets/UI assets/Temp Block Btn.png" id="4_o06y3"]
-[ext_resource type="Texture2D" uid="uid://f3klpefcqr3c" path="res://Assets/UI assets/Temp Rest Btn.png" id="5_k7acu"]
-[ext_resource type="Texture2D" uid="uid://c2dvn04jxbagv" path="res://Assets/UI assets/Temp INV Btn.png" id="6_5v1tr"]
-[ext_resource type="Texture2D" uid="uid://by6i23cul6sit" path="res://Assets/UI assets/Temp durability bar static.jpg" id="8_k7acu"]
+[ext_resource type="Texture2D" uid="uid://dpvhr20ehd2cv" path="res://Assets/UI assets/v2.png" id="2_fo5ed"]
+[ext_resource type="Script" uid="uid://bnbamie5ienni" path="res://Scripts/Combat.cs" id="2_k7acu"]
+[ext_resource type="FontFile" uid="uid://c20giwibqvc7d" path="res://Misc/Pixelta.ttf" id="3_5ukr8"]
+[ext_resource type="Texture2D" uid="uid://dd3mueyqoneci" path="res://Assets/UI assets/Temp texture and assets/placeholder button.png" id="3_fo5ed"]
+[ext_resource type="Texture2D" uid="uid://24sd2n1pkuy5" path="res://Assets/UI assets/Temp texture and assets/temp under bar.png" id="7_5v1tr"]
+[ext_resource type="Texture2D" uid="uid://dougn1rl6kwps" path="res://Assets/UI assets/Temp texture and assets/temp hp progress bar.png" id="8_0fj1v"]
 
-[sub_resource type="CSharpScript" id="CSharpScript_o06y3"]
-script/source = "using Godot;
-using System;
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fy80y"]
+texture = ExtResource("2_fo5ed")
 
-public partial class Combat : Node2D
-{
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-	}
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yuf2j"]
+bg_color = Color(0, 0, 0, 0.6039216)
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
-
-}
-
-"
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0u774"]
+texture = ExtResource("3_fo5ed")
 
 [node name="World" type="Node2D" unique_id=564158512]
-script = SubResource("CSharpScript_o06y3")
 
-[node name="PokemonBattleBackground" type="Sprite2D" parent="." unique_id=535189237]
-position = Vector2(579.00006, 238.00003)
-scale = Vector2(1.45, 1.45)
-texture = ExtResource("3_5a7ea")
-region_enabled = true
-region_rect = Rect2(0, 133.11578, 800, 346.88422)
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=509757664]
 
-[node name="Control" type="Control" parent="." unique_id=662777619]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=662777619]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("2_k7acu")
 
-[node name="ColorRect" type="ColorRect" parent="Control" unique_id=94787414]
+[node name="BackgroundPanel" type="Panel" parent="CanvasLayer/Control" unique_id=2072771634]
 layout_mode = 0
-offset_left = -9.0
-offset_top = 486.0
-offset_right = 31.0
-offset_bottom = 526.0
-scale = Vector2(29.327822, 4.2494917)
-color = Color(0.40705615, 0.40705618, 0.40705615, 1)
+offset_top = -279.0
+offset_right = 40.0
+offset_bottom = -239.0
+scale = Vector2(48.00017, 27.000345)
+theme_override_styles/panel = SubResource("StyleBoxTexture_fy80y")
 
-[node name="AttackContainer" type="Container" parent="Control" unique_id=975572589]
+[node name="BottomUIPanel" type="Panel" parent="CanvasLayer/Control" unique_id=1189387337]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 424.0
-offset_top = 499.99997
-offset_right = 424.0
-offset_bottom = 499.99997
+offset_left = -961.0
+offset_top = -279.0
+offset_right = 962.0
+offset_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.037683107, 0.029826824)
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_yuf2j")
 
-[node name="AttackTextureButton" type="TextureButton" parent="Control/AttackContainer" unique_id=840774960]
-layout_mode = 2
-texture_normal = ExtResource("3_8j60k")
-
-[node name="DefendContainer" type="Container" parent="Control" unique_id=442886299]
+[node name="ActionContainer" type="GridContainer" parent="CanvasLayer/Control" unique_id=1507015077]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 595.0
-offset_top = 499.99997
-offset_right = 595.0
-offset_bottom = 499.99997
+offset_left = -483.99997
+offset_top = -273.0
+offset_right = 622.0
+offset_bottom = 35.0
 grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.036608312, 0.030020481)
+grow_vertical = 0
+scale = Vector2(0.875, 0.875)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 6
+columns = 2
 
-[node name="DefendTextureButton" type="TextureButton" parent="Control/DefendContainer" unique_id=731675677]
+[node name="AttackButton" type="Button" parent="CanvasLayer/Control/ActionContainer" unique_id=481821854]
 layout_mode = 2
-texture_normal = ExtResource("4_o06y3")
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("3_5ukr8")
+theme_override_font_sizes/font_size = 135
+theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
+text = "Attack"
 
-[node name="InventoryContainer" type="Container" parent="Control" unique_id=559482096]
+[node name="GuardButton" type="Button" parent="CanvasLayer/Control/ActionContainer" unique_id=500871355]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("3_5ukr8")
+theme_override_font_sizes/font_size = 135
+theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
+text = "Guard"
+
+[node name="RestButton" type="Button" parent="CanvasLayer/Control/ActionContainer" unique_id=2013001000]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("3_5ukr8")
+theme_override_font_sizes/font_size = 135
+theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
+text = "Rest"
+
+[node name="InventoryButton" type="Button" parent="CanvasLayer/Control/ActionContainer" unique_id=1409722510]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("3_5ukr8")
+theme_override_font_sizes/font_size = 135
+theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
+text = "Inventory"
+
+[node name="AttackContainer" type="GridContainer" parent="CanvasLayer/Control" unique_id=2058401169]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 594.0
-offset_top = 576.0
-offset_right = 594.0
-offset_bottom = 576.0
+offset_left = -483.99997
+offset_top = -273.0
+offset_right = 622.0
+offset_bottom = 35.0
 grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.036755454, 0.030026244)
+grow_vertical = 0
+scale = Vector2(0.875, 0.875)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 6
+columns = 2
 
-[node name="InventoryTextureButton" type="TextureButton" parent="Control/InventoryContainer" unique_id=324068062]
+[node name="SlashButton" type="Button" parent="CanvasLayer/Control/AttackContainer" unique_id=134817133]
 layout_mode = 2
-texture_normal = ExtResource("5_k7acu")
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("3_5ukr8")
+theme_override_font_sizes/font_size = 135
+theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
+text = "Slash
+"
 
-[node name="RestContainer" type="Container" parent="Control" unique_id=1786193075]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 422.00003
-offset_top = 576.00006
-offset_right = 422.00003
-offset_bottom = 576.00006
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.038306195, 0.030282998)
-
-[node name="RestTextureButton" type="TextureButton" parent="Control/RestContainer" unique_id=55396752]
+[node name="StabButton" type="Button" parent="CanvasLayer/Control/AttackContainer" unique_id=540117030]
 layout_mode = 2
-texture_normal = ExtResource("6_5v1tr")
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("3_5ukr8")
+theme_override_font_sizes/font_size = 135
+theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
+text = "Stab"
 
-[node name="VSeparator" type="VSeparator" parent="Control" unique_id=1663469115]
-layout_mode = 0
-offset_left = 758.0
-offset_top = 490.0
-offset_right = 762.0
-offset_bottom = 530.0
-scale = Vector2(4.15644, 4.1867423)
+[node name="CrushButton" type="Button" parent="CanvasLayer/Control/AttackContainer" unique_id=814625973]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("3_5ukr8")
+theme_override_font_sizes/font_size = 135
+theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
+text = "Crush"
 
-[node name="VSeparator2" type="VSeparator" parent="Control" unique_id=926601306]
-layout_mode = 0
-offset_left = 378.0
-offset_top = 487.00003
-offset_right = 382.0
-offset_bottom = 711.947
-scale = Vector2(4.150986, 0.7868522)
+[node name="ReturnToActionsButton" type="Button" parent="CanvasLayer/Control/AttackContainer" unique_id=40496707]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("3_5ukr8")
+theme_override_font_sizes/font_size = 135
+theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
+text = "Return"
 
-[node name="XPBar" type="TextureProgressBar" parent="Control" unique_id=1717188137]
+[node name="EnemyHealthBar" type="TextureProgressBar" parent="CanvasLayer/Control" unique_id=2104547894]
 layout_mode = 0
-offset_left = 7.0
-offset_top = 613.0
-offset_right = 135.0
-offset_bottom = 741.0
-scale = Vector2(2.7428844, 0.20864856)
-texture_under = ExtResource("1_a02cp")
+offset_left = 1437.0
+offset_top = 464.00003
+offset_right = 5282.0
+offset_bottom = 2625.0
+scale = Vector2(0.058272265, 0.008950195)
+value = 100.0
+texture_under = ExtResource("7_5v1tr")
+texture_progress = ExtResource("8_0fj1v")
+texture_progress_offset = Vector2(0, 113.785)
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="Control" unique_id=37553806]
+[node name="PlayerHealthBar" type="TextureProgressBar" parent="CanvasLayer/Control" unique_id=1572798394]
 layout_mode = 0
-offset_left = 1107.0
-offset_top = 645.0
-offset_right = 2071.0
-offset_bottom = 832.0
-rotation = -1.5707964
-scale = Vector2(0.16335896, 0.2018776)
-texture_under = ExtResource("8_k7acu")
+offset_left = 260.00003
+offset_top = 618.99994
+offset_right = 4105.0
+offset_bottom = 2780.0
+scale = Vector2(0.058, 0.009)
+value = 100.0
+texture_under = ExtResource("7_5v1tr")
+texture_progress = ExtResource("8_0fj1v")
+texture_progress_offset = Vector2(134.72, 125)
 
-[node name="WeaponDisplayBG" type="ColorRect" parent="Control" unique_id=2012632500]
-layout_mode = 0
-offset_left = 777.0
-offset_top = 553.0
-offset_right = 874.0
-offset_bottom = 639.0
-
-[node name="CenterContainer" type="CenterContainer" parent="Control/WeaponDisplayBG" unique_id=980857127]
-layout_mode = 0
-offset_right = 97.0
-offset_bottom = 86.0
+[connection signal="pressed" from="CanvasLayer/Control/ActionContainer/AttackButton" to="CanvasLayer/Control" method="OnAttackButtonPressed"]
+[connection signal="pressed" from="CanvasLayer/Control/AttackContainer/SlashButton" to="CanvasLayer/Control" method="OnSlashButtonPressed"]
+[connection signal="pressed" from="CanvasLayer/Control/AttackContainer/StabButton" to="CanvasLayer/Control" method="OnStabButtonPressed"]
+[connection signal="pressed" from="CanvasLayer/Control/AttackContainer/CrushButton" to="CanvasLayer/Control" method="OnCrushButtonPressed"]
+[connection signal="pressed" from="CanvasLayer/Control/AttackContainer/ReturnToActionsButton" to="CanvasLayer/Control" method="OnReturnButtonPressed"]

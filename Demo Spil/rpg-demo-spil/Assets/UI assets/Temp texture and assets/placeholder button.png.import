@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bj4waiwbx31em"
-path="res://.godot/imported/Exp.png-f8b2d1fc3b61b01bd94652237f224534.ctex"
+uid="uid://dd3mueyqoneci"
+path="res://.godot/imported/placeholder button.png-062c4ab32d2acedd2a06577c57a3dc8b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI assets/Exp.png"
-dest_files=["res://.godot/imported/Exp.png-f8b2d1fc3b61b01bd94652237f224534.ctex"]
+source_file="res://Assets/UI assets/Temp texture and assets/placeholder button.png"
+dest_files=["res://.godot/imported/placeholder button.png-062c4ab32d2acedd2a06577c57a3dc8b.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2dvn04jxbagv"
-path="res://.godot/imported/Temp INV Btn.png-012f91ce3771630d566702d5e67aeaaa.ctex"
+uid="uid://d0oitygsykctj"
+path="res://.godot/imported/Design_uden_navn.png-a7919eba9e946948eaa8aafdaa2bead3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI assets/Temp INV Btn.png"
-dest_files=["res://.godot/imported/Temp INV Btn.png-012f91ce3771630d566702d5e67aeaaa.ctex"]
+source_file="res://Assets/UI assets/Design_uden_navn.png"
+dest_files=["res://.godot/imported/Design_uden_navn.png-a7919eba9e946948eaa8aafdaa2bead3.ctex"]
 
 [params]
 

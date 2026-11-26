@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dv0h68c5jwl4g"
-path="res://.godot/imported/Temp Block Btn.png-2cf99766db22742387d83af73acfd24b.ctex"
+uid="uid://by6i23cul6sit"
+path="res://.godot/imported/Temp durability bar static.jpg-3ef817fa112014a2bdfc9f71448e3e10.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI assets/Temp Block Btn.png"
-dest_files=["res://.godot/imported/Temp Block Btn.png-2cf99766db22742387d83af73acfd24b.ctex"]
+source_file="res://Assets/UI assets/Temp texture and assets/Temp durability bar static.jpg"
+dest_files=["res://.godot/imported/Temp durability bar static.jpg-3ef817fa112014a2bdfc9f71448e3e10.ctex"]
 
 [params]
 

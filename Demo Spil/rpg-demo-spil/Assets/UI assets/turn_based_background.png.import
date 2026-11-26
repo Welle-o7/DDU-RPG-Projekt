@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://by6i23cul6sit"
-path="res://.godot/imported/Temp durability bar static.jpg-b276323d5a12de92317139d78b70d2f3.ctex"
+uid="uid://bbj3nofgsq01u"
+path="res://.godot/imported/turn_based_background.png-1e9343b60c953300769c8782ba764845.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI assets/Temp durability bar static.jpg"
-dest_files=["res://.godot/imported/Temp durability bar static.jpg-b276323d5a12de92317139d78b70d2f3.ctex"]
+source_file="res://Assets/UI assets/turn_based_background.png"
+dest_files=["res://.godot/imported/turn_based_background.png-1e9343b60c953300769c8782ba764845.ctex"]
 
 [params]
 
