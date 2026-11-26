@@ -1,36 +1,26 @@
 using Godot;
 using System;
 
-public partial class Combat : Control
+public partial class Combat : Node2D
 {
+	private ProgressBar PlayerHealthBar;
+	private ProgressBar EnemyHealthBar;
+
+	[Export]
+	public int PlayerHealth = 100;
+	[Export]
+	public int EnemyHealth = 100;
     public override void _Ready()
-{
-    GetNode<GridContainer>("AttackContainer").Hide();
-}
-private void OnAttackButtonPressed()
-    {
-        GetNode<GridContainer>("ActionContainer").Hide();
-        GetNode<GridContainer>("AttackContainer").Show();
-    }
-private void OnReturnButtonPressed()
-    {
-        GetNode<GridContainer>("AttackContainer").Hide();
-        GetNode<GridContainer>("ActionContainer").Show();
-    }
+	{
+		PlayerHealthBar = GetNode<ProgressBar>("%PlayerHealthBar");
+        EnemyHealthBar = GetNode<ProgressBar>("%EnemyHealthBar");
 
-private void OnSlashButtonPressed()
-    {
-
-    }
-private void OnStabButtonPressed()
-    {
-
-    }
-private void OnCrushButtonPressed()
-    {
-
+		PlayerHealthBar.MaxValue = PlayerHealth;
+        EnemyHealthBar.MaxValue = EnemyHealth;
+		
+		PlayerHealthBar.Value = PlayerHealth;
+        EnemyHealthBar.Value = EnemyHealth;
     }
 
 
 }
-
