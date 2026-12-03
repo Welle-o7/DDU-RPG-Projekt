@@ -13,6 +13,9 @@ public partial class Combat : Node2D
 	public int PlayerHealth = 100;
 	[Export]
 	public int EnemyHealth = 100;
+
+
+
     public override void _Ready()
 	{
         UIScript = GetNode<UIControl>("%UIControl");
@@ -30,7 +33,9 @@ public partial class Combat : Node2D
 
     public async void StartEnemyTurn()
 	{
-       EnemyTurnTimer.Start();
+        UIScript.EBleed();
+        DeathChecker();
+        EnemyTurnTimer.Start();
         GD.Print("Timer Start");
 
     }
@@ -38,15 +43,30 @@ public partial class Combat : Node2D
     private void OnEnemyAttackDelayTimeout()
     {
         GD.Print("Enemy Delay timeout");
-        PlayerHealth -= 15;
+        PlayerHealth -= UIScript.EDamage;
         PlayerHealthBar.Value = PlayerHealth;
+        DeathChecker();
         EnemyTurnDone();
 
     }
     private void EnemyTurnDone()
     {
         UIScript.ShowActionButtons();
-
+        UIScript.PBleed();
+        DeathChecker();
+        
     }
-
+    public void DeathChecker()
+    {
+        if (PlayerHealth <= 0)
+        {
+            GD.Print("Player has died");
+            GetTree().ChangeSceneToFile("res://Scenes/GameOver.tscn");
+        }
+        if (EnemyHealth <= 0)
+        {
+            GD.Print("Enemy has died");
+            GetTree().ChangeSceneToFile("res://Scenes/Victory.tscn");
+        }
+    }
 }   

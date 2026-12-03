@@ -1,0 +1,88 @@
+﻿using Godot;
+using System;
+
+public partial class UIControl : Control
+{
+    private ProgressBar EnemyHealthBar;
+    private Combat CombatScript;
+    private GridContainer AttackButtons;
+    private GridContainer ActionButtons;
+    [Export]
+    public int BaseWeaponDamage = 10;
+    [Export]
+    public int EnemyBaseWeaponDamage = 10;
+    [Export]
+    public int PlayerArmor = 5;
+    [Export]
+    public int EnemyArmor = 5;
+
+    public int PDamage = BaseWeaponDamage - EnemyArmor;
+    public int EDamage = EnemyBaseWeaponDamage - PlayerArmor;
+
+    public override void _Ready()
+    {
+        public int PDamage = BaseWeaponDamage - EnemyArmor;
+        public int EDamage = EnemyBaseWeaponDamage - PlayerArmor;
+
+        CombatScript = GetTree().CurrentScene as Combat;
+        EnemyHealthBar = GetNode<ProgressBar>("%EnemyHealthBar");
+        AttackButtons = GetNode<GridContainer>("AttackContainer");
+        ActionButtons = GetNode<GridContainer>("ActionContainer");
+        AttackButtons.Hide();
+    
+    }
+
+    private void OnAttackButtonPressed()
+    {
+        ActionButtons.Hide();
+        AttackButtons.Show();
+    }
+
+    private void OnReturnButtonPressed()
+    {
+        AttackButtons.Hide();
+        ActionButtons.Show();
+    }
+    public void HideButtons()
+    {
+        ActionButtons.Hide();
+        AttackButtons.Hide();
+    }
+    public void ShowActionButtons()
+    {
+        ActionButtons.Show();
+       
+    }
+    private void OnSlashButtonPressed()
+    {
+        CombatScript.EnemyHealth -= PDamage;
+        EnemyHealthBar.Value = CombatScript.EnemyHealth;
+
+        CombatScript.StartEnemyTurn();
+        GD.Print("Slash button pressed");
+        HideButtons();
+    
+        
+    }
+
+    private void OnStabButtonPressed()
+    {
+        CombatScript.EnemyHealth -= PDamage+EnemyArmor;
+        EnemyHealthBar.Value = CombatScript.EnemyHealth;
+
+        CombatScript.StartEnemyTurn();
+        GD.Print("OnStabButtonPressed");
+        HideButtons();
+    }
+
+    private void OnCrushButtonPressed()
+    {
+        CombatScript.EnemyHealth -= PDamage;
+        EnemyHealthBar.Value = CombatScript.EnemyHealth;
+
+        CombatScript.StartEnemyTurn();
+        GD.Print("Crush button pressed");
+        HideButtons();
+    }
+    
+}
