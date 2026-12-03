@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3b4l0g3yvl8h" path="res://Scripts/Combat.cs" id="1_o06y3"]
 [ext_resource type="Texture2D" uid="uid://dpvhr20ehd2cv" path="res://Assets/UI assets/v2.png" id="2_fo5ed"]
-[ext_resource type="Script" uid="uid://bnbamie5ienni" path="res://Scripts/UI.cs" id="2_k7acu"]
+[ext_resource type="Script" uid="uid://bnbamie5ienni" path="res://Scripts/UIControl.cs" id="2_k7acu"]
 [ext_resource type="FontFile" uid="uid://c20giwibqvc7d" path="res://Misc/Pixelta.ttf" id="3_5ukr8"]
 [ext_resource type="Texture2D" uid="uid://dd3mueyqoneci" path="res://Assets/UI assets/Temp texture and assets/placeholder button.png" id="3_fo5ed"]
 [ext_resource type="Texture2D" uid="uid://ddf7aqxq1efay" path="res://Assets/Charactars/Temp Assets/Player placeholder.png" id="5_5ukr8"]
@@ -34,7 +34,8 @@ script = ExtResource("1_o06y3")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=509757664]
 
-[node name="Control" type="Control" parent="UI" unique_id=662777619]
+[node name="UIControl" type="Control" parent="UI" unique_id=662777619]
+unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,7 +44,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_k7acu")
 
-[node name="BackgroundPanel" type="Panel" parent="UI/Control" unique_id=2072771634]
+[node name="BackgroundPanel" type="Panel" parent="UI/UIControl" unique_id=2072771634]
 layout_mode = 0
 offset_top = -279.0
 offset_right = 40.0
@@ -51,7 +52,7 @@ offset_bottom = -239.0
 scale = Vector2(48.00017, 27.000345)
 theme_override_styles/panel = SubResource("StyleBoxTexture_fy80y")
 
-[node name="BottomUIPanel" type="Panel" parent="UI/Control" unique_id=1189387337]
+[node name="BottomUIPanel" type="Panel" parent="UI/UIControl" unique_id=1189387337]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -66,7 +67,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_yuf2j")
 
-[node name="ActionContainer" type="GridContainer" parent="UI/Control" unique_id=1507015077]
+[node name="ActionContainer" type="GridContainer" parent="UI/UIControl" unique_id=1507015077]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -86,7 +87,7 @@ theme_override_constants/h_separation = 5
 theme_override_constants/v_separation = 6
 columns = 2
 
-[node name="AttackButton" type="Button" parent="UI/Control/ActionContainer" unique_id=481821854]
+[node name="AttackButton" type="Button" parent="UI/UIControl/ActionContainer" unique_id=481821854]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -95,7 +96,7 @@ theme_override_font_sizes/font_size = 135
 theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
 text = "Attack"
 
-[node name="GuardButton" type="Button" parent="UI/Control/ActionContainer" unique_id=500871355]
+[node name="GuardButton" type="Button" parent="UI/UIControl/ActionContainer" unique_id=500871355]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -104,7 +105,7 @@ theme_override_font_sizes/font_size = 135
 theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
 text = "Guard"
 
-[node name="RestButton" type="Button" parent="UI/Control/ActionContainer" unique_id=2013001000]
+[node name="RestButton" type="Button" parent="UI/UIControl/ActionContainer" unique_id=2013001000]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -113,7 +114,7 @@ theme_override_font_sizes/font_size = 135
 theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
 text = "Rest"
 
-[node name="InventoryButton" type="Button" parent="UI/Control/ActionContainer" unique_id=1409722510]
+[node name="InventoryButton" type="Button" parent="UI/UIControl/ActionContainer" unique_id=1409722510]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -122,7 +123,7 @@ theme_override_font_sizes/font_size = 135
 theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
 text = "Inventory"
 
-[node name="AttackContainer" type="GridContainer" parent="UI/Control" unique_id=2058401169]
+[node name="AttackContainer" type="GridContainer" parent="UI/UIControl" unique_id=2058401169]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -142,7 +143,7 @@ theme_override_constants/h_separation = 5
 theme_override_constants/v_separation = 6
 columns = 2
 
-[node name="SlashButton" type="Button" parent="UI/Control/AttackContainer" unique_id=134817133]
+[node name="SlashButton" type="Button" parent="UI/UIControl/AttackContainer" unique_id=134817133]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -152,7 +153,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
 text = "Slash
 "
 
-[node name="StabButton" type="Button" parent="UI/Control/AttackContainer" unique_id=540117030]
+[node name="StabButton" type="Button" parent="UI/UIControl/AttackContainer" unique_id=540117030]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -161,7 +162,7 @@ theme_override_font_sizes/font_size = 135
 theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
 text = "Stab"
 
-[node name="CrushButton" type="Button" parent="UI/Control/AttackContainer" unique_id=814625973]
+[node name="CrushButton" type="Button" parent="UI/UIControl/AttackContainer" unique_id=814625973]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -170,7 +171,7 @@ theme_override_font_sizes/font_size = 135
 theme_override_styles/normal = SubResource("StyleBoxTexture_0u774")
 text = "Crush"
 
-[node name="ReturnToActionsButton" type="Button" parent="UI/Control/AttackContainer" unique_id=40496707]
+[node name="ReturnToActionsButton" type="Button" parent="UI/UIControl/AttackContainer" unique_id=40496707]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -223,8 +224,12 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 
-[connection signal="pressed" from="UI/Control/ActionContainer/AttackButton" to="UI/Control" method="OnAttackButtonPressed"]
-[connection signal="pressed" from="UI/Control/AttackContainer/SlashButton" to="UI/Control" method="OnSlashButtonPressed"]
-[connection signal="pressed" from="UI/Control/AttackContainer/StabButton" to="UI/Control" method="OnStabButtonPressed"]
-[connection signal="pressed" from="UI/Control/AttackContainer/CrushButton" to="UI/Control" method="OnCrushButtonPressed"]
-[connection signal="pressed" from="UI/Control/AttackContainer/ReturnToActionsButton" to="UI/Control" method="OnReturnButtonPressed"]
+[node name="EnemyAttackDelay" type="Timer" parent="." unique_id=356924197]
+one_shot = true
+
+[connection signal="pressed" from="UI/UIControl/ActionContainer/AttackButton" to="UI/UIControl" method="OnAttackButtonPressed"]
+[connection signal="pressed" from="UI/UIControl/AttackContainer/SlashButton" to="UI/UIControl" method="OnSlashButtonPressed"]
+[connection signal="pressed" from="UI/UIControl/AttackContainer/StabButton" to="UI/UIControl" method="OnStabButtonPressed"]
+[connection signal="pressed" from="UI/UIControl/AttackContainer/CrushButton" to="UI/UIControl" method="OnCrushButtonPressed"]
+[connection signal="pressed" from="UI/UIControl/AttackContainer/ReturnToActionsButton" to="UI/UIControl" method="OnReturnButtonPressed"]
+[connection signal="timeout" from="EnemyAttackDelay" to="." method="OnEnemyAttackDelayTimeout"]
