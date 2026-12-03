@@ -21,7 +21,7 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 333,
+          "DockedWidth": 243,
           "SelectedChildIndex": 0,
           "Children": [
             {
@@ -32,7 +32,7 @@
               "RelativeDocumentMoniker": "Scripts\\Combat.cs",
               "ToolTip": "C:\\Users\\emilc\\Desktop\\Skole\\DDU\\Repos\\DDU RPG Projekt\\Demo Spil\\rpg-demo-spil\\Scripts\\Combat.cs",
               "RelativeToolTip": "Scripts\\Combat.cs",
-              "ViewState": "AgIAAB8AAAAAAAAAAAAAADIAAAAfAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T11:32:55.324Z",
               "EditorCaption": ""
@@ -40,7 +40,7 @@
           ]
         },
         {
-          "DockedWidth": 333,
+          "DockedWidth": 423,
           "SelectedChildIndex": 2,
           "Children": [
             {
@@ -59,7 +59,7 @@
               "RelativeDocumentMoniker": "Scripts\\UIControl.cs",
               "ToolTip": "C:\\Users\\emilc\\Desktop\\Skole\\DDU\\Repos\\DDU RPG Projekt\\Demo Spil\\rpg-demo-spil\\Scripts\\UIControl.cs",
               "RelativeToolTip": "Scripts\\UIControl.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAIA0wBwAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-02T21:31:29.05Z",
               "EditorCaption": ""

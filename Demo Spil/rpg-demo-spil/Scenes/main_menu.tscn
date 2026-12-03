@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://de3s48qowmmwc"]
 
 [ext_resource type="Script" uid="uid://cjj85xlkhgr7t" path="res://Scripts/MainMenu.cs" id="1_1ehe0"]
-[ext_resource type="Texture2D" uid="uid://d0oitygsykctj" path="res://Assets/UI assets/Design_uden_navn.png" id="2_1ehe0"]
 [ext_resource type="FontFile" uid="uid://c20giwibqvc7d" path="res://Misc/Pixelta.ttf" id="2_48xlc"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_48xlc"]
+load_path = "res://.godot/imported/Design_uden_navn.png-a7919eba9e946948eaa8aafdaa2bead3.ctex"
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0wgrw"]
-texture = ExtResource("2_1ehe0")
+texture = SubResource("CompressedTexture2D_48xlc")
 
 [node name="MainMenu" type="Control" unique_id=159411961]
 layout_mode = 3

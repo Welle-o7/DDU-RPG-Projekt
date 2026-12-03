@@ -20,16 +20,16 @@ public partial class UIControl : Control
     public bool IsEnemyGuarding = false;
     public bool IsBleeding = false;
     public bool IsEnemyBleeding = false;
-    public int PBleedCounter = 0;
-    public int EBleedCounter = 0;
+    public int PlayerBleedCounter = 0;
+    public int EnemyBleedCounter = 0;
 
     [Export]
-    public int PBleedDamage = 5;
+    public int PlayerBleedDamage = 5;
     [Export]
-    public int EBleedDamage = 5;
+    public int EnemyBleedDamage = 5;
 
-    public int PDamage => Math.Max(0, BaseWeaponDamage - (IsEnemyGuarding ? EnemyArmor * 2 : EnemyArmor));
-    public int EDamage => Math.Max(0, EnemyBaseWeaponDamage - (IsGuarding ? PlayerArmor * 2 : PlayerArmor));
+    public int PlayerDamage => Math.Max(0, BaseWeaponDamage - (IsEnemyGuarding ? EnemyArmor * 2 : EnemyArmor));
+    public int EnemyDamage => Math.Max(0, EnemyBaseWeaponDamage - (IsGuarding ? PlayerArmor * 2 : PlayerArmor));
 
     public override void _Ready()
     {
@@ -72,7 +72,7 @@ public partial class UIControl : Control
     }
     private void OnSlashButtonPressed()
     {
-        CombatScript.EnemyHealth -= PDamage;
+        CombatScript.EnemyHealth -= PlayerDamage;
         EnemyHealthBar.Value = CombatScript.EnemyHealth;
         IsEnemyBleeding = true;
         
@@ -97,7 +97,7 @@ public partial class UIControl : Control
 
     private void OnCrushButtonPressed()
     {
-        CombatScript.EnemyHealth -= PDamage / 3;
+        CombatScript.EnemyHealth -= PlayerDamage / 3;
         EnemyHealthBar.Value = CombatScript.EnemyHealth;
 
         CombatScript.StartEnemyTurn();
@@ -108,34 +108,34 @@ public partial class UIControl : Control
     }
     public void EBleed()
     {
-        if (IsEnemyBleeding == true && EBleedCounter < 3)
+        if (IsEnemyBleeding == true && EnemyBleedCounter < 3)
         {
-            CombatScript.EnemyHealth -= PBleedDamage;
+            CombatScript.EnemyHealth -= EnemyBleedDamage;
             GD.Print("Enemy Bleed Applied");
-            GD.Print("EBleedCounter: " + EBleedCounter);
-            EBleedCounter++;
+            GD.Print("EnemyBleedCounter: " + EnemyBleedCounter);
+            EnemyBleedCounter++;
             return;
         }
-        if(EBleedCounter >= 3)
+        if(EnemyBleedCounter >= 3)
         {
             IsEnemyBleeding = false;
-            EBleedCounter = 0;
+            EnemyBleedCounter = 0;
         }
     }
     public void PBleed()
     {
-        if (IsBleeding == true && PBleedCounter < 3)
+        if (IsBleeding == true && PlayerBleedCounter < 3)
         {
-            CombatScript.PlayerHealth -= EBleedDamage;
+            CombatScript.PlayerHealth -= PlayerBleedDamage;
             GD.Print("Player Bleed Applied");
-            GD.Print("PBleedCounter: " + PBleedCounter);
-            PBleedCounter++;
+            GD.Print("PlayerBleedCounter: " + PlayerBleedCounter);
+            PlayerBleedCounter++;
             return;
         }
-        if (PBleedCounter >= 3)
+        if (PlayerBleedCounter >= 3)
         {
             IsBleeding = false;
-            PBleedCounter = 0;
+            PlayerBleedCounter = 0;
         }
     }
 }

@@ -43,7 +43,7 @@ public partial class Combat : Node2D
     private void OnEnemyAttackDelayTimeout()
     {
         GD.Print("Enemy Delay timeout");
-        PlayerHealth -= UIScript.EDamage;
+        PlayerHealth -= UIScript.EnemyDamage;
         PlayerHealthBar.Value = PlayerHealth;
         DeathChecker();
         EnemyTurnDone();
