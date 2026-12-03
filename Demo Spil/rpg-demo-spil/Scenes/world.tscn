@@ -225,6 +225,10 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Charactars" unique_id=1040865739]
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="EnemyAttackDelay" type="Timer" parent="." unique_id=356924197]
 one_shot = true
 
